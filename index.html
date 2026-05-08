@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>searchBar</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Axios CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+
+  <div class="min-h-screen flex justify-center items-center bg-gradient-to-r from-blue-400 via-blue-300 to-blue-400">
+    
+    <div id="results" class="w-[400px] min-h-[400px] bg-white rounded-2xl gap-2 shadow-2xl p-6 flex flex-col items-center">
+
+        <div class="w-full flex gap-3 justify-center items-center mt-4">
+
+            <input 
+                id="input" 
+                type="text" 
+                placeholder="Search here"
+                class="w-full border border-gray-300 rounded-lg p-3 outline-none"
+            >
+
+            <button 
+                onclick="getData()" 
+                class="bg-blue-500 text-white px-5 py-3 rounded-lg hover:bg-blue-600 transition"
+            >
+                Search
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <script>
+
+    async function getData(){
+
+        const res = await axios.get("https://jsonplaceholder.typicode.com/users");
+        const response = res.data;
+
+        const Search = document.getElementById("input").value;
+
+        const target = response.filter((e)=>{
+            return Search === e.name;
+        });
+
+        if(target.length === 0){
+            alert("User is not in the database, try Glenna Reichert ,Chelsey Dietrich");
+            return;
+        }
+
+        const result = document.getElementById("results");
+
+        target.forEach((e)=>{
+
+            const child = document.createElement("li");
+
+            child.innerText = e.name;
+
+            result.appendChild(child);
+
+        });
+
+    }
+
+</script>
+    
+</body>
+</html>
